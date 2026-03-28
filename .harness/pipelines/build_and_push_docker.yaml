@@ -1,12 +1,12 @@
 pipeline:
-  name: CI_Pipeline_2
-  identifier: CI_Pipeline_2
-  projectIdentifier: Assignment_Vanshika
+  name: Build_and_Push_Docker
+  identifier: Build_and_Push_Docker
+  projectIdentifier: default_project
   orgIdentifier: default
   properties:
     ci:
       codebase:
-        connectorRef: vanshikapahuja
+        connectorRef: Harness
         repoName: Test1
         build: <+input>
   stages:
@@ -29,9 +29,10 @@ pipeline:
                   name: Build_And_Push_Image
                   identifier: Build_And_Push_Image
                   spec:
-                    connectorRef: jfrog_docker_connector
-                    repo: trial3wrx99.jfrog.io/docker1-docker-local/my-angular-app
+                    connectorRef: dockerconnector
+                    repo: vivekrehal/myrepo
                     tags:
                       - <+pipeline.sequenceId>
                     dockerfile: Dockerfile
-                    context: Test1
+                    context: .
+  tags: {}
